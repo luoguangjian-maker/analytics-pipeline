@@ -7,7 +7,10 @@ select
     date_trunc('month', order_date)                 as month,
     count(distinct customer_id)                     as active_customers,
     count(*)                                        as order_count,
-    sum(amount)                                     as revenue
+    sum(amount)                                     as revenue,
+    current_timestamp as etl_create_time,
+    current_timestamp as etl_update_time,
+    '{{ etl_author() }}' as author
 from orders
 group by 1
 order by 1

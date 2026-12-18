@@ -6,5 +6,8 @@ select
     customer_id,
     trim(customer_name) as customer_name,
     upper(region)       as region,
-    signup_date
+    signup_date,
+    current_timestamp as etl_create_time,
+    current_timestamp as etl_update_time,
+    '{{ etl_author() }}' as author
 from source

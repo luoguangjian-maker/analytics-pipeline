@@ -7,5 +7,8 @@ select
     customer_id,
     order_date,
     lower(status) as status,
-    amount
+    amount,
+    current_timestamp as etl_create_time,
+    current_timestamp as etl_update_time,
+    '{{ etl_author() }}' as author
 from source

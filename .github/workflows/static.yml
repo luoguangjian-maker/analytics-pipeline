@@ -20,6 +20,7 @@ concurrency:
 
 env:
   DBT_PROFILES_DIR: ${{ github.workspace }}
+  GIT_BRANCH: ${{ github.ref_name }}
   DBT_HOST: ${{ secrets.DBT_HOST }}
   DBT_PORT: "5432"
   DBT_USER: ${{ secrets.DBT_USER }}
