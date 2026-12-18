@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: 清洗后的客户维度表
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['EMEA', 'APAC', 'AMER']
+
+  - name: stg_orders
+    description: 清洗后的订单事实表
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['completed', 'pending', 'returned']
+      - name: amount
+        tests:
+          - not_null
