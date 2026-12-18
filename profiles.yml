@@ -4,9 +4,9 @@ dbt_analytics:
   outputs:
     dev:
       type: postgres
-      host: "{{ env_var('DBT_HOST', 'ep-shiny-shape-biyan3rm.c-5.ap-southeast-1.aws.neon.tech') }}"
+      host: "{{ env_var('DBT_HOST') }}"
       port: "{{ env_var('DBT_PORT', 5432) | int }}"
-      user: "{{ env_var('DBT_USER', 'neondb_owner') }}"
+      user: "{{ env_var('DBT_USER') }}"
       password: "{{ env_var('DBT_PASSWORD') }}"
       dbname: "{{ env_var('DBT_DBNAME', 'neondb') }}"
       schema: "{{ env_var('DBT_SCHEMA', 'public') }}"

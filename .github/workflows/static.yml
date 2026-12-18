@@ -20,9 +20,9 @@ concurrency:
 
 env:
   DBT_PROFILES_DIR: ${{ github.workspace }}
-  DBT_HOST: ep-shiny-shape-biyan3rm.c-5.ap-southeast-1.aws.neon.tech
+  DBT_HOST: ${{ secrets.DBT_HOST }}
   DBT_PORT: "5432"
-  DBT_USER: neondb_owner
+  DBT_USER: ${{ secrets.DBT_USER }}
   DBT_PASSWORD: ${{ secrets.DBT_PASSWORD }}
   DBT_DBNAME: neondb
   DBT_SCHEMA: public
