@@ -11,6 +11,7 @@ PG = dict(
     user=os.environ.get("DBT_USER", "postgres"),
     password=os.environ.get("DBT_PASSWORD", "postgres"),
     dbname=os.environ.get("DBT_DBNAME", "analytics"),
+    sslmode=os.environ.get("DBT_SSLMODE", "require"),
 )
 
 SCHEMA = os.environ.get("DBT_SCHEMA", "public")

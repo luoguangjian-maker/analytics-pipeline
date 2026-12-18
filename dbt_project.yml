@@ -24,3 +24,6 @@ models:
 seeds:
   dbt_analytics:
     +quote_columns: false
+    raw_orders:
+      +column_types:
+        amount: numeric(12,2)
