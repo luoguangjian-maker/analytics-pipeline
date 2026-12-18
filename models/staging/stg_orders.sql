@@ -8,7 +8,7 @@ select
     order_date,
     lower(status) as status,
     amount,
-    current_timestamp as etl_create_time,
-    current_timestamp as etl_update_time,
+    {{ etl_timestamp() }} as etl_create_time,
+    {{ etl_timestamp() }} as etl_update_time,
     '{{ etl_author() }}' as author
 from source

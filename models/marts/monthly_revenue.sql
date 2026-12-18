@@ -8,8 +8,8 @@ select
     count(distinct customer_id)                     as active_customers,
     count(*)                                        as order_count,
     sum(amount)                                     as revenue,
-    current_timestamp as etl_create_time,
-    current_timestamp as etl_update_time,
+    {{ etl_timestamp() }} as etl_create_time,
+    {{ etl_timestamp() }} as etl_update_time,
     '{{ etl_author() }}' as author
 from orders
 group by 1
