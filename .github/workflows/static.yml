@@ -62,9 +62,18 @@ jobs:
           path: site/
           retention-days: 7
 
+  print-timestamp:
+    name: Print current timestamp
+    needs: dbt
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print current timestamp
+        run: TZ='Asia/Shanghai' date '+%Y-%m-%d %H:%M:%S %Z'
+
   deploy-pages:
     name: Deploy report to GitHub Pages
-    needs: dbt
+    needs: [dbt, print-timestamp]
     # main 部署到根路径，其他分支部署到 preview/<分支名>/ 子路径（由报告脚本决定输出目录）
     runs-on: ubuntu-latest
 
