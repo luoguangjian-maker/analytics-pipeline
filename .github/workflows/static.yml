@@ -37,26 +37,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: uv sync --frozen
 
       - name: dbt seed
-        run: dbt seed --full-refresh
+        run: uv run dbt seed --full-refresh
 
       - name: dbt run
-        run: dbt run
+        run: uv run dbt run
 
       - name: dbt test
-        run: dbt test
+        run: uv run dbt test
 
       - name: Generate static report
-        run: python scripts/generate_report.py
+        run: uv run python scripts/generate_report.py
 
       - name: Upload report artifact
         uses: actions/upload-artifact@v4
