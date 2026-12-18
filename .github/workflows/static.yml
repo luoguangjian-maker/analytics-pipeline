@@ -83,7 +83,7 @@ jobs:
   deploy-pages:
     name: Deploy report to GitHub Pages
     needs: dbt
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # main 部署到根路径，其他分支部署到 preview/<分支名>/ 子路径（由报告脚本决定输出目录）
     runs-on: ubuntu-latest
 
     environment:

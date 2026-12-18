@@ -146,10 +146,24 @@ new Chart(document.getElementById('regionChart'), {{
 </body>
 </html>"""
 
-    os.makedirs("site", exist_ok=True)
-    with open("site/index.html", "w", encoding="utf-8") as f:
+    # 所有分支统一输出到 site/<分支名>/ 子路径，根路径用跳转页指向本次部署的分支
+    # 分支名中的 / 会破坏路径层级，统一替换为 -
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    branch_slug = branch.replace("/", "-")
+    os.makedirs(f"site/{branch_slug}", exist_ok=True)
+    with open(os.path.join("site", branch_slug, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("site/index.html generated")
+
+    # 根路径跳转页：访问 /test/ 时自动进入本次部署的分支报告
+    with open("site/index.html", "w", encoding="utf-8") as f:
+        f.write(f"""<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8">
+<meta http-equiv="refresh" content="0;url=./{branch_slug}/">
+<title>跳转中…</title></head>
+<body style="font-family:sans-serif;padding:40px">
+<p>当前部署分支：<b>{branch}</b> · <a href="./{branch_slug}/">进入报告</a></p>
+</body></html>""")
+    print(f"site/{branch_slug}/index.html generated (branch: {branch})")
 
 
 if __name__ == "__main__":
