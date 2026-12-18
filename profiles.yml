@@ -1,14 +1,15 @@
-# dbt 连接配置：通过环境变量注入，本地与 CI 均可复用
+# dbt 连接配置：Neon 云 PostgreSQL，密码通过环境变量注入，本地与 CI 均可复用
 dbt_analytics:
   target: dev
   outputs:
     dev:
       type: postgres
-      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      host: "{{ env_var('DBT_HOST', 'ep-shiny-shape-biyan3rm.c-5.ap-southeast-1.aws.neon.tech') }}"
       port: "{{ env_var('DBT_PORT', 5432) | int }}"
-      user: "{{ env_var('DBT_USER', 'postgres') }}"
-      password: "{{ env_var('DBT_PASSWORD', 'postgres') }}"
-      dbname: "{{ env_var('DBT_DBNAME', 'analytics') }}"
+      user: "{{ env_var('DBT_USER', 'neondb_owner') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: "{{ env_var('DBT_DBNAME', 'neondb') }}"
       schema: "{{ env_var('DBT_SCHEMA', 'public') }}"
+      sslmode: require
       threads: 4
       keepalives_idle: 0
