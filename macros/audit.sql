@@ -8,3 +8,8 @@
 {% macro etl_author() %}
     {{ return('prd' if env_var('GIT_BRANCH', 'feature') == 'main' else 'dev') }}
 {% endmacro %}
+
+{# 审计时间：服务器默认 UTC，统一转为北京时间（UTC+8） #}
+{% macro etl_timestamp() %}
+    timezone('Asia/Shanghai', current_timestamp)
+{% endmacro %}

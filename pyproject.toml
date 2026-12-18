@@ -4,7 +4,11 @@ version = "1.0.0"
 description = "dbt analytics pipeline targeting Neon PostgreSQL"
 requires-python = ">=3.11"
 dependencies = [
-    "dbt-core>=1.8",
+    "dbt-core>=1.8,<1.12",
     "dbt-postgres>=1.8",
     "psycopg2-binary>=2.9",
 ]
+
+# PyPI 国内镜像，加速依赖下载
+[tool.uv]
+index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"

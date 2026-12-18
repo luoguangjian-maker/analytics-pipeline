@@ -15,8 +15,8 @@ select
     round(avg(o.amount) filter (where o.status = 'completed')::numeric, 2)    as avg_order_value,
     min(o.order_date)                              as first_order_date,
     max(o.order_date)                              as last_order_date,
-    current_timestamp as etl_create_time,
-    current_timestamp as etl_update_time,
+    {{ etl_timestamp() }} as etl_create_time,
+    {{ etl_timestamp() }} as etl_update_time,
     '{{ etl_author() }}' as author
 from customers c
 left join orders o on o.customer_id = c.customer_id
