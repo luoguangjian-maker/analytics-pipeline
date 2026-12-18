@@ -36,11 +36,11 @@ def main():
     try:
         monthly = fetch_all(conn, f"""
             select to_char(month, 'YYYY-MM') as month, active_customers, order_count, revenue
-            from {SCHEMA}.monthly_revenue order by month
+            from {MARTS_SCHEMA}.monthly_revenue order by month
         """)
         regions = fetch_all(conn, f"""
             select region, customers, total_orders, revenue
-            from {SCHEMA}.region_summary order by revenue desc
+            from {MARTS_SCHEMA}.region_summary order by revenue desc
         """)
         customers = fetch_all(conn, f"""
             select customer_name, region, total_orders, completed_orders, total_revenue, avg_order_value
