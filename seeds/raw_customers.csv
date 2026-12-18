@@ -1,0 +1,9 @@
+customer_id,customer_name,region,signup_date
+1,Alice,EMEA,2024-01-10
+2,Bob,APAC,2024-02-15
+3,Carol,AMER,2024-03-20
+4,David,EMEA,2024-04-05
+5,Eve,APAC,2024-05-12
+6,Frank,AMER,2024-06-30
+7,Grace,EMEA,2024-07-18
+8,Henry,APAC,2024-08-25
