@@ -14,6 +14,7 @@ PG = dict(
 )
 
 SCHEMA = os.environ.get("DBT_SCHEMA", "public")
+MARTS_SCHEMA = f"{SCHEMA}_marts"
 
 
 def fetch_all(conn, sql):
@@ -43,7 +44,7 @@ def main():
         """)
         customers = fetch_all(conn, f"""
             select customer_name, region, total_orders, completed_orders, total_revenue, avg_order_value
-            from {SCHEMA}.customer_orders order by total_revenue desc
+            from {MARTS_SCHEMA}.customer_orders order by total_revenue desc
         """)
     finally:
         conn.close()
