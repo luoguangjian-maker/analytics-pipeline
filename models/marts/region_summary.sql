@@ -1,5 +1,10 @@
 with customer_orders as (
-    select * from {{ ref('customer_orders') }}
+    select
+        customer_id,
+        region,
+        total_orders,
+        total_revenue
+    from {{ ref('customer_orders') }}
 )
 
 select
