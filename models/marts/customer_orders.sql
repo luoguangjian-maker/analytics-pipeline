@@ -1,8 +1,18 @@
 with orders as (
-    select * from {{ ref('stg_orders') }}
+    select
+        order_id,
+        customer_id,
+        order_date,
+        status,
+        amount
+    from {{ ref('stg_orders') }}
 ),
 customers as (
-    select * from {{ ref('stg_customers') }}
+    select
+        customer_id,
+        customer_name,
+        region
+    from {{ ref('stg_customers') }}
 )
 
 select
