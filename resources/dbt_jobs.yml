@@ -1,0 +1,94 @@
+# Job 定义（由 databricks.yml 的 include: resources/*.yml 加载）
+# 环境差异通过 ${var.catalog} / ${var.dbt_target} 控制，见 databricks.yml 的 targets
+
+resources:
+  jobs:
+    dbt_dev:
+      name: "dbt-analytics-dev-[dev_${workspace.current_user.userName}]"
+      timeout_seconds: 0
+      max_concurrent_runs: 1
+      format: MULTI_TASK
+
+      git_source:
+        git_url: https://github.com/luoguangjian-maker/analytics-pipeline
+        git_provider: gitHub
+        git_branch: ${var.job_branch}
+
+      # dev 不定时，手动/CI 触发；如需定时改成 schedule 块（参照 prd）
+
+      environments:
+        - environment_key: dbt-default
+          spec:
+            dependencies:
+              - dbt-databricks>=1.0.0,<2.0.0
+            environment_version: "6"
+
+      tasks:
+        - task_key: dbt-build
+          run_if: ALL_SUCCESS
+          environment_key: dbt-default
+          environment_variables_key: dbt-env_vars
+          dbt_task:
+            project_directory: ""
+            commands:
+              - dbt deps
+              - dbt seed
+              - dbt build --target ${var.dbt_target}
+            schema: public
+            warehouse_id: 5e10c784f979ae6e
+            catalog: ${var.catalog}
+            source: GIT
+
+    dbt_prd:
+      name: dbt-analytics-prd
+      timeout_seconds: 0
+      max_concurrent_runs: 1
+      format: MULTI_TASK
+      performance_target: PERFORMANCE_OPTIMIZED
+
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      webhook_notifications: {}
+      queue:
+        enabled: true
+
+      git_source:
+        git_url: https://github.com/luoguangjian-maker/analytics-pipeline
+        git_provider: gitHub
+        git_branch: ${var.job_branch}
+
+      # 每日调度（job 级用 schedule 字段）
+      schedule:
+        quartz_cron_expression: "0 0 8 * * ?"   # 每天 08:00 Asia/Shanghai
+        timezone_id: Asia/Shanghai
+        pause_status: UNPAUSED
+
+      environments:
+        - environment_key: dbt-default
+          spec:
+            dependencies:
+              - dbt-databricks>=1.0.0,<2.0.0
+            environment_version: "6"
+
+      environment_variables:
+        - environment_variables_key: dbt-env_vars
+          spec:
+            variables:
+              DBT_HOST: dbc-4a33b4ea-1c1c.cloud.databricks.com
+              DBT_HTTP_PATH: /sql/1.0/warehouses/5e10c784f979ae6e
+
+      tasks:
+        - task_key: dbt-build
+          run_if: ALL_SUCCESS
+          environment_key: dbt-default
+          environment_variables_key: dbt-env_vars
+          dbt_task:
+            project_directory: ""
+            commands:
+              - dbt deps
+              - dbt seed
+              - dbt build --target ${var.dbt_target}
+            schema: public
+            warehouse_id: 5e10c784f979ae6e
+            catalog: ${var.catalog}
+            source: GIT

@@ -1,0 +1,33 @@
+# Databricks Asset Bundle：同时管理 dev 与 prd 两个 dbt job
+# 部署：databricks bundle deploy -t dev / -t prd
+# （基于导出的 job 697170439863608 (dbt) 改造）
+
+bundle:
+  name: analytics-pipeline
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: dev
+      dbt_target: dev
+      job_branch: main
+  prd:
+    mode: production
+    variables:
+      catalog: prd
+      dbt_target: prd
+      job_branch: main
+
+variables:
+  catalog:
+    description: Unity Catalog 名（dev/prd），对应 profiles.yml 里的 catalog
+  dbt_target:
+    description: dbt target 名，对应 profiles.yml 里的 outputs
+  job_branch:
+    description: git 分支
+    default: main
