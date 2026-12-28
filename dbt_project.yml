@@ -16,6 +16,9 @@ models:
     staging:
       +materialized: view
       +schema: staging
+    dims:
+      +materialized: table
+      +schema: dims
     marts:
       +materialized: table
       +schema: marts

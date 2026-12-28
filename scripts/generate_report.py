@@ -32,7 +32,7 @@ def table_html(rows, columns):
 def main():
     conn = dbsql.connect(catalog=CATALOG, schema=SCHEMA, **DBX)
     try:
-        marts = f"{CATALOG}.{SCHEMA}_marts"
+        marts = f"{CATALOG}.marts"
         monthly = fetch_all(conn, f"""
             select date_format(month, 'yyyy-MM') as month, active_customers, order_count, revenue
             from {marts}.monthly_revenue order by month
