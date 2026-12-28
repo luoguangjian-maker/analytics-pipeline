@@ -5,6 +5,10 @@
 bundle:
   name: analytics-pipeline
 
+# production 模式要求固定 root_path，确保 prd 只部署一份
+workspace:
+  root_path: /Workspace/Users/luoguangjian0410@126.com/.bundle/${bundle.name}/${bundle.target}
+
 include:
   - resources/*.yml
 

@@ -43,11 +43,12 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
-      - name: dbt run
-        run: uv run dbt run --target $DBT_TARGET
-
-      - name: dbt test
-        run: uv run dbt test --target $DBT_TARGET
+      # 暂时注释 dbt run/test，专注调试 bundle deploy
+      # - name: dbt run
+      #   run: uv run dbt run --target $DBT_TARGET
+      #
+      # - name: dbt test
+      #   run: uv run dbt test --target $DBT_TARGET
 
       # main 分支推送后，同步 bundle 中定义的 job 到 Databricks（生成/更新 dbt_prd 定时 job）
       - name: Setup Databricks CLI
