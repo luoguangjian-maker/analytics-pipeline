@@ -2,7 +2,7 @@
 
 > ⚠️ **这是一个测试项目**，仅用于演示和学习目的，请勿用于生产环境。
 
-基于 dbt 的分析管道，目标是 Neon 云 PostgreSQL。从种子数据（客户、订单）出发，经过 staging 视图层，构建客户订单、月度收入、区域汇总等数据集市。
+基于 dbt 的分析管道，目标是 Databricks（SQL Warehouse）。staging 层使用随机生成的模拟数据，构建客户订单、月度收入、区域汇总等数据集市。
 
 ## 环境要求
 
@@ -22,10 +22,9 @@ uv sync   # 或 pip install -e .
 | 变量 | 必填 | 默认值 |
 |---|---|---|
 | `DBT_HOST` | 是 | - |
-| `DBT_USER` | 是 | - |
-| `DBT_PASSWORD` | 是 | - |
-| `DBT_PORT` | 否 | `5432` |
-| `DBT_DBNAME` | 否 | `neondb` |
+| `DBT_HTTP_PATH` | 是 | - |
+| `DBT_TOKEN` | 是 | - |
+| `DBT_CATALOG` | 否 | `main` |
 | `DBT_SCHEMA` | 否 | `public` |
 
 ## 使用

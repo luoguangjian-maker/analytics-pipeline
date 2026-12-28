@@ -1,12 +1,15 @@
 with source as (
     -- 随机生成 100~300 条客户数据，替代原 seed 文件
+    -- Spark SQL：用 sequence + posexplode 模拟 generate_series
     select
-        i as customer_id,
-        'Customer_' || lpad(i::text, 4, '0') as customer_name,
-        (array['EMEA', 'APAC', 'AMER'])[1 + floor(random() * 3)::int] as region,
+        pos + 1 as customer_id,
+        'Customer_' || lpad((pos + 1)::string, 4, '0') as customer_name,
+        element_at(array('EMEA', 'APAC', 'AMER'), 1 + cast(floor(rand() * 3) as int)) as region,
         -- 行级随机：注册日期在近 [30, 730] 天内
-        current_date - (interval '1 day' * (30 + floor(random() * 701)::int)) as signup_date
-    from generate_series(1, {{ rand_int(100, 300) }}) as i
+        date_sub(current_date(), 30 + cast(floor(rand() * 701) as int)) as signup_date
+    from (
+        select posexplode(sequence(1, {{ rand_int(100, 300) }}))
+    )
 )
 
 select

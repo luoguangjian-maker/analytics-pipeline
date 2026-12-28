@@ -1,15 +1,22 @@
-# dbt 连接配置：Neon 云 PostgreSQL，密码通过环境变量注入，本地与 CI 均可复用
+# dbt 连接配置：Databricks SQL Warehouse，令牌通过环境变量注入
+# target 区分环境：dev → catalog dev，prd → catalog prd（main 分支 CI 使用）
 dbt_analytics:
   target: dev
   outputs:
     dev:
-      type: postgres
+      type: databricks
       host: "{{ env_var('DBT_HOST') }}"
-      port: "{{ env_var('DBT_PORT', 5432) | int }}"
-      user: "{{ env_var('DBT_USER') }}"
-      password: "{{ env_var('DBT_PASSWORD') }}"
-      dbname: "{{ env_var('DBT_DBNAME', 'neondb') }}"
-      schema: "{{ env_var('DBT_SCHEMA', 'public') }}"
-      sslmode: require
+      http_path: "{{ env_var('DBT_HTTP_PATH') }}"
+      token: "{{ env_var('DBT_TOKEN') }}"
+      catalog: dev
+      schema: public
       threads: 4
-      keepalives_idle: 0
+
+    prd:
+      type: databricks
+      host: "{{ env_var('DBT_HOST') }}"
+      http_path: "{{ env_var('DBT_HTTP_PATH') }}"
+      token: "{{ env_var('DBT_TOKEN') }}"
+      catalog: prd
+      schema: public
+      threads: 4

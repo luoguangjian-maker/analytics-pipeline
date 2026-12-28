@@ -2,26 +2,23 @@
 import os
 from datetime import datetime
 
-import psycopg2
-import psycopg2.extras
+from databricks import sql as dbsql
 
-PG = dict(
-    host=os.environ.get("DBT_HOST", "localhost"),
-    port=int(os.environ.get("DBT_PORT", 5432)),
-    user=os.environ.get("DBT_USER", "postgres"),
-    password=os.environ.get("DBT_PASSWORD", "postgres"),
-    dbname=os.environ.get("DBT_DBNAME", "analytics"),
-    sslmode=os.environ.get("DBT_SSLMODE", "require"),
+DBX = dict(
+    server_hostname=os.environ.get("DBT_HOST", ""),
+    http_path=os.environ.get("DBT_HTTP_PATH", ""),
+    access_token=os.environ.get("DBT_TOKEN", ""),
 )
 
+CATALOG = 'prd' if os.environ.get("DBT_TARGET", "dev") == "prd" else 'dev'
 SCHEMA = os.environ.get("DBT_SCHEMA", "public")
-MARTS_SCHEMA = f"{SCHEMA}_marts"
 
 
 def fetch_all(conn, sql):
-    with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+    with conn.cursor() as cur:
         cur.execute(sql)
-        return [dict(r) for r in cur.fetchall()]
+        cols = [d[0] for d in cur.description]
+        return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 
 def table_html(rows, columns):
@@ -33,19 +30,20 @@ def table_html(rows, columns):
 
 
 def main():
-    conn = psycopg2.connect(**PG)
+    conn = dbsql.connect(catalog=CATALOG, schema=SCHEMA, **DBX)
     try:
+        marts = f"{CATALOG}.{SCHEMA}_marts"
         monthly = fetch_all(conn, f"""
-            select to_char(month, 'YYYY-MM') as month, active_customers, order_count, revenue
-            from {MARTS_SCHEMA}.monthly_revenue order by month
+            select date_format(month, 'yyyy-MM') as month, active_customers, order_count, revenue
+            from {marts}.monthly_revenue order by month
         """)
         regions = fetch_all(conn, f"""
             select region, customers, total_orders, revenue
-            from {MARTS_SCHEMA}.region_summary order by revenue desc
+            from {marts}.region_summary order by revenue desc
         """)
         customers = fetch_all(conn, f"""
             select customer_name, region, total_orders, completed_orders, total_revenue, avg_order_value
-            from {MARTS_SCHEMA}.customer_orders order by total_revenue desc
+            from {marts}.customer_orders order by total_revenue desc
         """)
     finally:
         conn.close()
@@ -86,7 +84,7 @@ def main():
 </head>
 <body>
 <header>
-  <h1>dbt × PostgreSQL 分析报告</h1>
+  <h1>dbt × Databricks 分析报告</h1>
   <p>数据由 GitHub Actions 流水线自动生成 · 更新时间 {datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')}</p>
 </header>
 
@@ -115,7 +113,7 @@ def main():
   <div class="panel">{table_html(customers, ['customer_name', 'region', 'total_orders', 'completed_orders', 'total_revenue', 'avg_order_value'])}</div>
 </section>
 
-<footer>Powered by dbt + PostgreSQL + GitHub Actions + GitHub Pages</footer>
+<footer>Powered by dbt + Databricks + GitHub Actions + GitHub Pages</footer>
 
 <script>
 new Chart(document.getElementById('revenueChart'), {{

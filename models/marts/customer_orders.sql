@@ -20,9 +20,10 @@ select
     c.customer_name,
     c.region,
     count(o.order_id)                              as total_orders,
-    count(o.order_id) filter (where o.status = 'completed') as completed_orders,
-    coalesce(sum(o.amount) filter (where o.status = 'completed'), 0) as total_revenue,
-    round(avg(o.amount) filter (where o.status = 'completed')::numeric, 2)    as avg_order_value,
+    -- Spark SQL 不支持 filter (where)，改用 case when
+    sum(case when o.status = 'completed' then 1 else 0 end) as completed_orders,
+    coalesce(sum(case when o.status = 'completed' then o.amount end), 0) as total_revenue,
+    round(avg(case when o.status = 'completed' then o.amount end), 2) as avg_order_value,
     min(o.order_date)                              as first_order_date,
     max(o.order_date)                              as last_order_date,
     {{ etl_timestamp() }} as etl_create_time,
