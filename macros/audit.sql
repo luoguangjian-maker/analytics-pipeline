@@ -9,7 +9,17 @@
     {{ return('prd' if env_var('GIT_BRANCH', 'feature') == 'main' else 'dev') }}
 {% endmacro %}
 
-{# 审计时间：服务器默认 UTC，统一转为北京时间（UTC+8） #}
+{# 审计时间：统一转为北京时间（UTC+8）。Spark SQL 用 convert_timezone #}
 {% macro etl_timestamp() %}
-    timezone('Asia/Shanghai', current_timestamp)
+    convert_timezone('UTC', 'Asia/Shanghai', current_timestamp())
+{% endmacro %}
+
+{# 随机整数：闭区间 [min_val, max_val]。Spark SQL 用 rand() #}
+{% macro rand_int(min_val, max_val) %}
+    ({{ min_val }} + cast(floor(rand() * ({{ max_val }} - {{ min_val }} + 1)) as int))
+{% endmacro %}
+
+{# 随机小数：[min_val, max_val)，保留 decimals 位小数 #}
+{% macro rand_decimal(min_val, max_val, decimals=2) %}
+    round({{ min_val }} + rand() * ({{ max_val }} - {{ min_val }}), {{ decimals }})
 {% endmacro %}

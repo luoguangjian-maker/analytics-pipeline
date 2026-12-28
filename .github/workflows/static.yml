@@ -1,4 +1,4 @@
-# dbt CI/CD：连接 Neon 云 PostgreSQL → dbt seed/run/test → 生成静态报告 → 部署到 GitHub Pages
+# dbt CI/CD：连接 Databricks SQL Warehouse → dbt run/test → 生成静态报告 → 部署到 GitHub Pages
 name: dbt build & deploy report
 
 on:
@@ -22,15 +22,15 @@ env:
   DBT_PROFILES_DIR: ${{ github.workspace }}
   GIT_BRANCH: ${{ github.ref_name }}
   DBT_HOST: ${{ secrets.DBT_HOST }}
-  DBT_PORT: "5432"
-  DBT_USER: ${{ secrets.DBT_USER }}
-  DBT_PASSWORD: ${{ secrets.DBT_PASSWORD }}
-  DBT_DBNAME: neondb
+  DBT_HTTP_PATH: ${{ secrets.DBT_HTTP_PATH }} # SQL Warehouse HTTP Path
+  DBT_TOKEN: ${{ secrets.DBT_TOKEN }}         # Databricks Personal Access Token
+  # main 分支 → prd catalog，其他分支 → dev catalog
+  DBT_TARGET: ${{ github.ref_name == 'main' && 'prd' || 'dev' }}
   DBT_SCHEMA: public
 
 jobs:
   dbt:
-    name: Run dbt on Neon PostgreSQL
+    name: Run dbt on Databricks
     runs-on: ubuntu-latest
 
     steps:
@@ -43,14 +43,11 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
-      - name: dbt seed
-        run: uv run dbt seed --full-refresh
-
       - name: dbt run
-        run: uv run dbt run
+        run: uv run dbt run --target $DBT_TARGET
 
       - name: dbt test
-        run: uv run dbt test
+        run: uv run dbt test --target $DBT_TARGET
 
       - name: Generate static report
         run: uv run python scripts/generate_report.py
