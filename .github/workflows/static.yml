@@ -62,9 +62,8 @@ jobs:
           DATABRICKS_CLI_DX_JOB_DEPLOY_DISABLE_CONFIRMATION: "true"
           BUNDLE_DEPLOY_FORCE: "true"
         run: |
-          set -x
-          databricks bundle deploy -t prd --auto-approve 2>&1 | tee deploy.log
-          echo "exit_code=$?"
+          set -euxo pipefail
+          databricks bundle deploy -t prd --auto-approve
 
       - name: Generate static report
         run: uv run python scripts/generate_report.py
