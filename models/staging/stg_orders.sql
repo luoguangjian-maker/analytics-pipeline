@@ -9,7 +9,7 @@ with source as (
         date_sub(current_date(), cast(floor(rand() * 365) as int)) as order_date,
         element_at(array('completed', 'pending', 'returned'), 1 + cast(floor(rand() * 3) as int)) as status,
         -- 行级随机：金额 [10.00, 1000.00)
-        round(10 + rand() * 990, 2) as amount
+        cast(round(10 + rand() * 990, 2) as decimal(38, 10)) as amount
     from (
         select posexplode(sequence(1, {{ rand_int(800, 1500) }}))
     )

@@ -13,7 +13,7 @@ select
     date_trunc('month', order_date)                 as month,
     count(distinct customer_id)                     as active_customers,
     count(*)                                        as order_count,
-    sum(amount)                                     as revenue,
+    cast(sum(amount) as decimal(38, 10))            as revenue,
     {{ etl_timestamp() }} as etl_create_time,
     {{ etl_timestamp() }} as etl_update_time,
     '{{ etl_author() }}' as author
