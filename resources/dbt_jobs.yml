@@ -23,6 +23,13 @@ resources:
               - dbt-databricks>=1.0.0,<2.0.0
             environment_version: "6"
 
+      environment_variables:
+        - environment_variables_key: dbt-env_vars
+          spec:
+            variables:
+              DBT_HOST: dbc-4a33b4ea-1c1c.cloud.databricks.com
+              DBT_HTTP_PATH: /sql/1.0/warehouses/5e10c784f979ae6e
+
       tasks:
         - task_key: dbt-build
           run_if: ALL_SUCCESS
