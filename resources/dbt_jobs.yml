@@ -4,7 +4,7 @@
 resources:
   jobs:
     dbt_dev:
-      name: "dbt-analytics-dev-[dev_${workspace.current_user.userName}]"
+      name: dbt-analytics-dev
       timeout_seconds: 0
       max_concurrent_runs: 1
       format: MULTI_TASK
