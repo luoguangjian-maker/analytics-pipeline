@@ -11,7 +11,7 @@ select
     region,
     count(*)            as customers,
     sum(total_orders)   as total_orders,
-    sum(total_revenue)  as revenue,
+    cast(sum(total_revenue) as decimal(38, 10)) as revenue,
     {{ etl_timestamp() }} as etl_create_time,
     {{ etl_timestamp() }} as etl_update_time,
     '{{ etl_author() }}' as author
