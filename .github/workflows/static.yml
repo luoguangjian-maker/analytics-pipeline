@@ -59,7 +59,12 @@ jobs:
           # CLI 只认 DATABRICKS_* 前缀，从 dbt secrets 映射
           DATABRICKS_HOST: ${{ secrets.DBT_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DBT_TOKEN }}
-        run: databricks bundle deploy -t prd --auto-approve
+          DATABRICKS_CLI_DX_JOB_DEPLOY_DISABLE_CONFIRMATION: "true"
+          BUNDLE_DEPLOY_FORCE: "true"
+        run: |
+          set -x
+          databricks bundle deploy -t prd --auto-approve 2>&1 | tee deploy.log
+          echo "exit_code=$?"
 
       - name: Generate static report
         run: uv run python scripts/generate_report.py
