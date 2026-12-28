@@ -55,6 +55,10 @@ jobs:
 
       - name: Deploy Databricks jobs
         if: github.ref_name == 'main'
+        env:
+          # CLI 只认 DATABRICKS_* 前缀，从 dbt secrets 映射
+          DATABRICKS_HOST: ${{ secrets.DBT_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DBT_TOKEN }}
         run: databricks bundle deploy -t prd --auto-approve
 
       - name: Generate static report
