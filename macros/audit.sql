@@ -5,7 +5,7 @@
     - GitHub Actions: GIT_BRANCH: ${{ github.ref_name }}
     - 本地: PowerShell dbt 包装函数自动从 git branch --show-current 获取
 #}
-{% macro etl_author() %}
+{% macro etl_author() %} 
     {{ return('prd' if env_var('GIT_BRANCH', 'feature') == 'main' else 'dev') }}
 {% endmacro %}
 
