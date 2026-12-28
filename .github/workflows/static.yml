@@ -49,6 +49,15 @@ jobs:
       - name: dbt test
         run: uv run dbt test --target $DBT_TARGET
 
+      # main 分支推送后，同步 bundle 中定义的 job 到 Databricks（生成/更新 dbt_prd 定时 job）
+      - name: Deploy Databricks jobs
+        if: github.ref_name == 'main'
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/databricks/cli/HEAD/install.sh | sh
+          sudo mv databricks /usr/local/bin/
+          databricks -v
+          databricks bundle deploy -t prd
+
       - name: Generate static report
         run: uv run python scripts/generate_report.py
 
