@@ -13,3 +13,13 @@
 {% macro etl_timestamp() %}
     timezone('Asia/Shanghai', current_timestamp)
 {% endmacro %}
+
+{# 随机整数：闭区间 [min_val, max_val] #}
+{% macro rand_int(min_val, max_val) %}
+    ({{ min_val }} + floor(random() * ({{ max_val }} - {{ min_val }} + 1))::int)
+{% endmacro %}
+
+{# 随机小数：[min_val, max_val)，保留 decimals 位小数 #}
+{% macro rand_decimal(min_val, max_val, decimals=2) %}
+    round(({{ min_val }} + random() * ({{ max_val }} - {{ min_val }}))::numeric, {{ decimals }})
+{% endmacro %}

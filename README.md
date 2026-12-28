@@ -31,10 +31,7 @@ uv sync   # 或 pip install -e .
 ## 使用
 
 ```bash
-# 加载种子数据（seeds/raw_customers.csv、raw_orders.csv）
-dbt seed
-
-# 运行全部模型
+# 运行全部模型（staging 层使用随机生成的模拟数据，无需 seed）
 dbt run
 
 # 运行测试
@@ -53,7 +50,6 @@ models/
     customer_orders.sql   # 客户维度订单汇总
     monthly_revenue.sql   # 月度收入
     region_summary.sql    # 区域汇总
-seeds/              # 原始 CSV 数据
 macros/audit.sql    # ETL 审计字段宏（etl_timestamp、etl_author）
 scripts/generate_report.py  # 报表生成脚本
 ```

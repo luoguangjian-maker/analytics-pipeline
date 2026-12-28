@@ -43,9 +43,6 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
-      - name: dbt seed
-        run: uv run dbt seed --full-refresh
-
       - name: dbt run
         run: uv run dbt run
 

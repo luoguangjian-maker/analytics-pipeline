@@ -5,7 +5,6 @@ config-version: 2
 profile: dbt_analytics
 
 model-paths: ["models"]
-seed-paths: ["seeds"]
 analysis-paths: ["analyses"]
 target-path: "target"
 clean-targets:
@@ -21,9 +20,3 @@ models:
       +materialized: table
       +schema: marts
 
-seeds:
-  dbt_analytics:
-    +quote_columns: false
-    raw_orders:
-      +column_types:
-        amount: numeric(12,2)
