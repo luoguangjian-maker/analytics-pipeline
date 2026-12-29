@@ -66,7 +66,7 @@ resources:
 
       # 每日调度（job 级用 schedule 字段�?
       schedule:
-        quartz_cron_expression: "0 0 8 * * ?"   # 每天 08:00 Asia/Shanghai
+        quartz_cron_expression: "0 0 0/3 * * ?"   # 每 3 小时执行一次（0,3,6,...,21 点，Asia/Shanghai）
         timezone_id: Asia/Shanghai
         pause_status: UNPAUSED
 
