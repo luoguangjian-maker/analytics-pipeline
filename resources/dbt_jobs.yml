@@ -1,5 +1,5 @@
-# Job 定义（由 databricks.yml 的 include: resources/*.yml 加载）
-# 环境差异通过 ${var.catalog} / ${var.dbt_target} 控制，见 databricks.yml 的 targets
+# Job 定义（由 databricks.yml �?include: resources/*.yml 加载�?
+# 环境差异通过 ${var.catalog} 控制（dev→dev catalog，prd→prd catalog）；dbt target 由 Databricks 平台自动生成
 
 resources:
   jobs:
@@ -14,7 +14,7 @@ resources:
         git_provider: gitHub
         git_branch: ${var.job_branch}
 
-      # dev 不定时，手动/CI 触发；如需定时改成 schedule 块（参照 prd）
+      # dev 不定时，手动/CI 触发；如需定时改成 schedule 块（参照 prd�?
 
       environments:
         - environment_key: dbt-default
@@ -40,7 +40,7 @@ resources:
             commands:
               - dbt deps
               - dbt seed
-              - dbt build --target ${var.dbt_target}
+              - dbt build
             schema: public
             warehouse_id: 5e10c784f979ae6e
             catalog: ${var.catalog}
@@ -64,7 +64,7 @@ resources:
         git_provider: gitHub
         git_branch: ${var.job_branch}
 
-      # 每日调度（job 级用 schedule 字段）
+      # 每日调度（job 级用 schedule 字段�?
       schedule:
         quartz_cron_expression: "0 0 8 * * ?"   # 每天 08:00 Asia/Shanghai
         timezone_id: Asia/Shanghai
@@ -94,7 +94,7 @@ resources:
             commands:
               - dbt deps
               - dbt seed
-              - dbt build --target ${var.dbt_target}
+              - dbt build
             schema: public
             warehouse_id: 5e10c784f979ae6e
             catalog: ${var.catalog}
