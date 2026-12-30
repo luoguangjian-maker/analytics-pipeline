@@ -1,6 +1,9 @@
 {{
     config(
-        materialized='table',
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key='date_key',
+        tblproperties={'delta.enableChangeDataFeed': 'true'},
         description='时间维度表：1967-01-01 至构建当天（不含未来日期）'
     )
 }}

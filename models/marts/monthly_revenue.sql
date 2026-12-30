@@ -1,3 +1,5 @@
+{{ config(unique_key='month') }}
+
 with orders as (
     select
         order_id,
