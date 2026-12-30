@@ -13,13 +13,22 @@ clean-targets:
 
 models:
   dbt_analytics:
+    +tblproperties:
+      delta.enableChangeDataFeed: "true"
     staging:
       +materialized: view
       +schema: staging
     dims:
-      +materialized: table
+      +materialized: incremental
+      +incremental_strategy: merge
+      +unique_key: date_key
       +schema: dims
+      +tblproperties:
+        delta.enableChangeDataFeed: "true"
     marts:
-      +materialized: table
+      +materialized: incremental
+      +incremental_strategy: merge
       +schema: marts
+      +tblproperties:
+        delta.enableChangeDataFeed: "true"
 

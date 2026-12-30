@@ -1,3 +1,5 @@
+{{ config(unique_key='customer_id') }}
+
 with orders as (
     select
         order_id,
