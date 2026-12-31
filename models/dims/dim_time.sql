@@ -86,15 +86,14 @@ select
 from (
     -- 增量运行：只生成目标表已有最大 date_key 对应日期之后的新日期，避免重算全部历史
     -- 全量运行（首次建表 / full-refresh）：从 1967-01-01 开始生成
-    select explode(
-        sequence(
+    with bounds as (
+        select
             {% if is_incremental() %}
-                to_date(cast((select max(date_key) from {{ this }}) as string), 'yyyyMMdd')
+                to_date(cast((select max(date_key) from {{ this }}) as string), 'yyyyMMdd') as start_date
             {% else %}
-                to_date('1967-01-01')
-            {% endif %},
-            current_date(),
-            interval 1 day
-        )
-    ) as d
+                to_date('1967-01-01') as start_date
+            {% endif %}
+    )
+    select explode(sequence(start_date, current_date(), interval 1 day)) as d
+    from bounds
 )
