@@ -84,10 +84,15 @@ select
     {{ etl_timestamp() }}                                                            as etl_update_time,
     '{{ etl_author() }}'                                                             as author
 from (
-    -- 生成 1967-01-01 至构建当天（含）的每日一行；以后的数据不生成
+    -- 增量运行：只生成目标表已有最大 date_key 对应日期之后的新日期，避免重算全部历史
+    -- 全量运行（首次建表 / full-refresh）：从 1967-01-01 开始生成
     select explode(
         sequence(
-            to_date('1967-01-01'),
+            {% if is_incremental() %}
+                to_date(cast((select max(date_key) from {{ this }}) as string), 'yyyyMMdd')
+            {% else %}
+                to_date('1967-01-01')
+            {% endif %},
             current_date(),
             interval 1 day
         )
